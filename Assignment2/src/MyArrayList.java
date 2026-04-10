@@ -189,7 +189,6 @@ public class MyArrayList<T extends Comparable<T>> implements MyList<T> {
             }
 
             @Override
-            @SuppressWarnings("unchecked")
             public T next() {
                 return (T) data[current++];
             }
