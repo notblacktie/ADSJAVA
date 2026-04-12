@@ -1,7 +1,9 @@
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 
+// Custom implementation of a doubly linked list
 public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
+
+    // Inner node class for storing element and links
     private class MyNode {
         T data;
         MyNode next;
@@ -16,6 +18,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
     private MyNode tail;
     private int size;
 
+    // Creates an empty linked list
     public MyLinkedList() {
         head = null;
         tail = null;
@@ -34,6 +37,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
         }
     }
 
+    // Returns node by index
     private MyNode getNode(int index) {
         checkIndex(index);
 
@@ -57,11 +61,13 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
         addLast(item);
     }
 
+    // Replaces element at given index
     @Override
     public void set(int index, T item) {
         getNode(index).data = item;
     }
 
+    // Inserts element at given index
     @Override
     public void add(int index, T item) {
         checkPosition(index);
@@ -126,7 +132,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
     @Override
     public T getFirst() {
         if (size == 0) {
-            throw new NoSuchElementException("List is empty");
+            throw new RuntimeException("List is empty");
         }
         return head.data;
     }
@@ -134,11 +140,12 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
     @Override
     public T getLast() {
         if (size == 0) {
-            throw new NoSuchElementException("List is empty");
+            throw new RuntimeException("List is empty");
         }
         return tail.data;
     }
 
+    // Removes element at given index
     @Override
     public void remove(int index) {
         checkIndex(index);
@@ -162,7 +169,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
     @Override
     public void removeFirst() {
         if (size == 0) {
-            throw new NoSuchElementException("List is empty");
+            throw new RuntimeException("List is empty");
         }
 
         if (size == 1) {
@@ -178,7 +185,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
     @Override
     public void removeLast() {
         if (size == 0) {
-            throw new NoSuchElementException("List is empty");
+            throw new RuntimeException("List is empty");
         }
 
         if (size == 1) {
@@ -191,6 +198,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
         size--;
     }
 
+    // Sorts list using bubble sort
     @Override
     public void sort() {
         if (size < 2) return;
@@ -243,6 +251,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
         return indexOf(object) != -1;
     }
 
+    // Converts list to array
     @Override
     public Object[] toArray() {
         Object[] result = new Object[size];
@@ -268,6 +277,7 @@ public class MyLinkedList<T extends Comparable<T>> implements MyList<T> {
         return size;
     }
 
+    // Returns iterator for traversing the list
     @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {

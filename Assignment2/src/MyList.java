@@ -1,5 +1,6 @@
 import java.util.Iterator;
 
+// Interface for custom list implementations
 public interface MyList<T extends Comparable<T>> extends Iterable<T> {
     void add(T item);
     void set(int index, T item);

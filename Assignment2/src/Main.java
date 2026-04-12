@@ -80,8 +80,47 @@ public class Main {
 
         System.out.println("size: " + list.size());
 
+
+
+
+
+        MyStack<Integer> stack = new MyStack<>();
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+
+        System.out.println("\nMyStack:");
+        System.out.println("peek: " + stack.peek());
+        System.out.println("pop: " + stack.pop());
+        System.out.println("peek after pop: " + stack.peek());
+        System.out.println("size: " + stack.size());
+
+        MyQueue<Integer> queue = new MyQueue<>();
+        queue.enqueue(10);
+        queue.enqueue(20);
+        queue.enqueue(30);
+
+        System.out.println("\nMyQueue:");
+        System.out.println("peek: " + queue.peek());
+        System.out.println("dequeue: " + queue.dequeue());
+        System.out.println("peek after dequeue: " + queue.peek());
+        System.out.println("size: " + queue.size());
+
+        MyMinHeap<Integer> heap = new MyMinHeap<>();
+        heap.add(30);
+        heap.add(10);
+        heap.add(20);
+        heap.add(5);
+
+        System.out.println("\nMyMinHeap:");
+        System.out.println("peek: " + heap.peek());
+        System.out.println("poll: " + heap.poll());
+        System.out.println("peek after poll: " + heap.peek());
+        System.out.println("size: " + heap.size());
+
     }
 
+    // Prints all elements of a custom list
     public static <T extends Comparable<T>> void printList(MyList<T> list) {
         for (T item : list) {
             System.out.print(item + " ");
