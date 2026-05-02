@@ -3,37 +3,30 @@ import java.util.Iterator;
 // Binary Search Tree implementation with key-value pairs
 public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>> {
 
-    // Entry is returned during iteration.
-    // It allows access to both key and value.
     public static class Entry<K, V> {
         private K key;
         private V value;
 
-        // Constructor for entry
         public Entry(K key, V value) {
             this.key = key;
             this.value = value;
         }
 
-        // Returns key
         public K getKey() {
             return key;
         }
 
-        // Returns value
         public V getValue() {
             return value;
         }
     }
 
-    // Node of the binary search tree
     private class Node {
         private K key;
         private V value;
         private Node left;
         private Node right;
 
-        // Constructor for node
         public Node(K key, V value) {
             this.key = key;
             this.value = value;
@@ -42,24 +35,19 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         }
     }
 
-    // Root node of the tree
     private Node root;
 
-    // Number of elements in the tree
     private int size;
 
-    // Creates empty BST
     public BST() {
         root = null;
         size = 0;
     }
 
-    // Inserts new key-value pair or updates value if key already exists
     public void put(K key, V value) {
         root = put(root, key, value);
     }
 
-    // Recursive helper method for insertion
     private Node put(Node node, K key, V value) {
         if (node == null) {
             size++;
@@ -79,7 +67,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return node;
     }
 
-    // Returns value by key
     public V get(K key) {
         Node current = root;
 
@@ -98,7 +85,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return null;
     }
 
-    // Checks if key exists in the tree
     private boolean containsKey(K key) {
         Node current = root;
 
@@ -117,7 +103,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return false;
     }
 
-    // Deletes node by key
     public void delete(K key) {
         if (containsKey(key)) {
             root = delete(root, key);
@@ -125,7 +110,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         }
     }
 
-    // Recursive helper method for deletion
     private Node delete(Node node, K key) {
         if (node == null) {
             return null;
@@ -155,7 +139,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return node;
     }
 
-    // Finds node with minimum key
     private Node min(Node node) {
         while (node.left != null) {
             node = node.left;
@@ -164,7 +147,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return node;
     }
 
-    // Deletes minimum node
     private Node deleteMin(Node node) {
         if (node.left == null) {
             return node.right;
@@ -174,17 +156,14 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return node;
     }
 
-    // Returns number of elements in tree
     public int size() {
         return size;
     }
 
-    // Returns true if tree is empty
     public boolean isEmpty() {
         return size == 0;
     }
 
-    // Creates iterator with in-order traversal
     @Override
     public Iterator<Entry<K, V>> iterator() {
         return new Iterator<Entry<K, V>>() {
@@ -203,7 +182,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         };
     }
 
-    // Creates array of entries in sorted key order
     @SuppressWarnings("unchecked")
     private Entry<K, V>[] createEntries() {
         Entry<K, V>[] entries = new Entry[size];
@@ -214,7 +192,6 @@ public class BST<K extends Comparable<K>, V> implements Iterable<BST.Entry<K, V>
         return entries;
     }
 
-    // In-order traversal: left subtree, root, right subtree
     private void inorder(Node node, Entry<K, V>[] entries, int[] index) {
         if (node == null) {
             return;

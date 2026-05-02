@@ -1,11 +1,9 @@
-// Main class for testing MyHashTable and BST
 public class Main {
     public static void main(String[] args) {
         testHashTable();
         testBST();
     }
 
-    // Tests MyHashTable methods
     private static void testHashTable() {
         System.out.println("========== HASH TABLE TEST ==========");
 
@@ -55,7 +53,6 @@ public class Main {
         bigTable.printBucketSizes();
     }
 
-    // Tests BST methods
     private static void testBST() {
         System.out.println("\n========== BST TEST ==========");
 

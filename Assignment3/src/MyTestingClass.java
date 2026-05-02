@@ -3,18 +3,15 @@ public class MyTestingClass {
     private int id;
     private String name;
 
-    // Constructor for creating custom key objects
     public MyTestingClass(int id, String name) {
         this.id = id;
         this.name = name;
     }
 
-    // Returns id
     public int getId() {
         return id;
     }
 
-    // Returns name
     public String getName() {
         return name;
     }
@@ -39,7 +36,6 @@ public class MyTestingClass {
         return hash;
     }
 
-    // Checks if two MyTestingClass objects are equal
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -63,7 +59,6 @@ public class MyTestingClass {
         return this.name.equals(other.name);
     }
 
-    // Converts object to readable string
     @Override
     public String toString() {
         return "MyTestingClass{id=" + id + ", name='" + name + "'}";
